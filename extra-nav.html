@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootstrap Responsive Navigation Bar</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: #f5f5f5;
+        padding-top: 20px;
+        overflow-x: hidden;
+      }
+
+      .navbar {
+        background-color: white !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 1rem 0;
+      }
+
+      .navbar-brand {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: black !important;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-brand:hover {
+        color: #007bff !important;
+      }
+
+      .navbar-nav .nav-link {
+        color: black !important;
+        font-weight: 500;
+        padding: 0.5rem 1rem !important;
+        margin: 0 0.25rem;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .navbar-nav .nav-link::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: #007bff;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+
+      .navbar-nav .nav-link:hover::before {
+        width: 100%;
+      }
+
+      .navbar-nav .nav-link:hover {
+        color: #007bff !important;
+        background: rgba(0, 123, 255, 0.1);
+      }
+
+      /* Custom toggle button */
+      .navbar-toggler {
+        border: none !important;
+        padding: 4px 8px !important;
+        outline: none !important;
+        box-shadow: none !important;
+        width: 40px;
+        height: 40px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .navbar-toggler:focus {
+        box-shadow: none !important;
+      }
+
+      /* Hide default bootstrap toggler icon */
+      .navbar-toggler-icon {
+        display: none;
+      }
+
+      /* Custom hamburger lines */
+      .custom-toggler {
+        width: 25px;
+        height: 20px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .hamburger-line {
+        width: 100%;
+        height: 3px;
+        background-color: black;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+        transform-origin: center;
+      }
+
+      /* Animation for hamburger to X */
+      .navbar-toggler[aria-expanded="true"] .hamburger-line:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+      }
+
+      .navbar-toggler[aria-expanded="true"] .hamburger-line:nth-child(2) {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+
+      .navbar-toggler[aria-expanded="true"] .hamburger-line:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+
+      /* Mobile menu styling */
+      @media (max-width: 991.98px) {
+        .navbar-collapse {
+          margin-top: 1rem;
+          padding-top: 1rem;
+          border-top: 1px solid #f0f0f0;
+        }
+
+        .navbar-nav .nav-link {
+          margin: 0.25rem 0;
+          padding: 0.75rem 1rem !important;
+          border-radius: 5px;
+          transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link::before {
+          display: none;
+        }
+
+        .navbar-nav .nav-link:hover {
+          background: rgba(0, 123, 255, 0.1);
+          color: #007bff !important;
+          transform: translateX(10px);
+        }
+
+        .navbar-nav .nav-item {
+          /* width: 100%; */
+        }
+      }
+
+      /* Smooth collapse animation */
+      .navbar-collapse {
+        transition: all 0.3s ease;
+      }
+
+      .collapsing {
+        transition: height 0.3s ease;
+      }
+
+      /* Demo content */
+      .content {
+        margin: 2rem auto;
+        color: #333;
+      }
+
+      .content h1 {
+        margin-bottom: 1rem;
+        color: #007bff;
+      }
+
+      .content p {
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .content ul {
+        line-height: 1.6;
+      }
+
+      .content li {
+        margin-bottom: 0.5rem;
+      }
+
+      /* Additional responsive improvements */
+      @media (max-width: 575.98px) {
+        .navbar {
+          padding: 0.75rem 0;
+        }
+
+        .navbar-brand {
+          font-size: 1.25rem;
+        }
+
+        .container {
+          padding: 0 15px;
+        }
+      }
+
+      @media (min-width: 576px) and (max-width: 767.98px) {
+        .navbar-nav .nav-link {
+          padding: 0.5rem 1rem !important;
+        }
+      }
+
+      @media (min-width: 768px) and (max-width: 991.98px) {
+        .navbar-nav .nav-link {
+          margin: 0 0.1rem;
+          padding: 0.5rem 0.75rem !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="#">YourLogo</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <div class="custom-toggler">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </div>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Portfolio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container content">
+      <h1>Welcome to Our Website</h1>
+      <p>
+        This is a Bootstrap-powered responsive navigation bar with a beautiful
+        animated toggle button. The navbar has a white background with black
+        text as requested. When you click the toggle button on mobile devices,
+        it transforms into an X with a smooth animation.
+      </p>
+      <p>
+        The navigation bar is fully responsive and works perfectly on all device
+        sizes thanks to Bootstrap's responsive grid system. Try resizing your
+        browser window to see how it adapts to different screen sizes.
+      </p>
+      <p>Features included:</p>
+      <ul>
+        <li>
+          <strong>Bootstrap 5:</strong> Latest version for optimal mobile
+          responsiveness
+        </li>
+        <li>
+          <strong>Animated hamburger to X transformation:</strong> Smooth 3D
+          rotation effect
+        </li>
+        <li>
+          <strong>Smooth slide-down mobile menu:</strong> Bootstrap's collapse
+          component
+        </li>
+        <li>
+          <strong>Hover effects:</strong> Animated underlines and color
+          transitions
+        </li>
+        <li>
+          <strong>Clean white background with black text:</strong> As requested
+        </li>
+        <li><strong>Not fixed positioning:</strong> Normal document flow</li>
+        <li>
+          <strong>Mobile-first design:</strong> Optimized for all screen sizes
+        </li>
+        <li>
+          <strong>Responsive breakpoints:</strong> xs, sm, md, lg, xl, xxl
+        </li>
+      </ul>
+
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <h3>Mobile Features</h3>
+          <p>
+            On mobile devices (below 992px), the navigation menu collapses into
+            a hamburger menu with smooth animations.
+          </p>
+        </div>
+        <div class="col-md-6">
+          <h3>Desktop Features</h3>
+          <p>
+            On larger screens, the navigation shows as a horizontal menu with
+            beautiful hover effects and animated underlines.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Enhanced mobile menu functionality
+      const navbarToggler = document.querySelector(".navbar-toggler");
+      const navbarCollapse = document.querySelector(".navbar-collapse");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      // Close menu when clicking on a nav link (mobile)
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth < 992) {
+            const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+              toggle: false,
+            });
+            bsCollapse.hide();
+          }
+        });
+      });
+
+      // Handle window resize
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 992) {
+          navbarCollapse.classList.remove("show");
+          navbarToggler.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      // Add smooth scrolling for anchor links (optional)
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<!-- port logo cards  -->
+
+<div class="col-sm-12">
+  <h1 class="text-center mt-5">Portfolio</h1>
+  <p class="text-center">
+    Take a closer look at my design journey through logos, posters, packaging,
+    and digital creatives."
+  </p>
+
+  <!-- <h1 class="port-logo-design">Logo Designs</h1>
+          <div class="port-logo-outer"> -->
+  <!-- logo-card starts -->
+  <!-- <div class="card port-logo-cards"></div> -->
+  <!-- logo-card end -->
+  <!-- logo-card starts -->
+  <!-- <div class="card port-logo-cards"></div> -->
+  <!-- logo-card end -->
+  <!-- logo-card starts -->
+  <!-- <div class="card port-logo-cards"></div> -->
+  <!-- logo-card end -->
+  <!-- logo-card starts -->
+  <!-- <div class="card port-logo-cards"></div> -->
+  <!-- logo-card end -->
+  <!-- logo-card starts -->
+  <!-- <div class="card port-logo-cards"></div> -->
+  <!-- logo-card end -->
+  <!-- logo-card starts -->
+  <!-- <div class="card port-logo-cards"></div> -->
+  <!-- logo-card end -->
+  <!-- logo-card starts -->
+  <!-- <div class="card port-logo-cards"></div> -->
+  <!-- logo-card end -->
+</div>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Contact Form</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      form {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 300px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        margin-bottom: 15px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      button {
+        background: #28a745;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #218838;
+      }
+    </style>
+  </head>
+  <body>
+    <form
+      id="contactForm"
+      action="https://formspree.io/f/mjkoknkj"
+      method="post"
+    >
+      <input
+        type="text"
+        id="name"
+        placeholder="Your Name"
+        required
+        name="name"
+      />
+      <input
+        type="email"
+        id="email"
+        placeholder="Your Email"
+        required
+        name="email"
+      />
+      <textarea
+        id="message"
+        rows="4"
+        placeholder="Your Message"
+        required
+        name="message"
+      ></textarea>
+      <button type="submit">Send</button>
+    </form>
+
+    <script>
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("name").value;
+          const email = document.getElementById("email").value;
+          const message = document.getElementById("message").value;
+
+          alert(
+            `Message Sent!\nName: ${name}\nEmail: ${email}\nMessage: ${message}`
+          );
+          // You can now send this data using EmailJS, Formspree, or a backend
+        });
+    </script>
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+      emailjs.init("YOUR_USER_ID");
+    </script>
+  </body>
+</html>
